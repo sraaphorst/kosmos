@@ -76,6 +76,11 @@ Associativity failed:
 
 One deliberate change: #91 looked notation up **globally by the operator's symbol string** (`PrintStyle.notationFor(opSymbol, arity)`). Here notation is a **local value** (`InfixOp`, `MixfixOp`) attached where the tree is built, because one glyph can mean several operations and custom operations shouldn't need registration. House styles become backends (Unicode, ASCII, LaTeX); #91's Kotlin-like style is deferred (§11).
 
+### Related issues
+
+- #166 (clean up ops and op product constructions) reworks `BinOp`, `Endo` and the op typealiases. Keep it consistent with §4: symbol identity is separate from operator notation, and `Op.symbol` stays a `String` until M4.
+- Future users: #163 (Lamplighter, an optional Laurent-polynomial printer, a good `polynomial` presenter demo with negative exponents), #156 (KleinianInt) and #250 (sedenions) just need presenters.
+
 ---
 
 ## 3. Architecture
