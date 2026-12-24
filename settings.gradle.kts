@@ -8,3 +8,5 @@ include(
     "kosmos-noise",
     "kosmos-testkit"
 )
+include("kosmos-psystems")
+include("kosmos-psystems")
