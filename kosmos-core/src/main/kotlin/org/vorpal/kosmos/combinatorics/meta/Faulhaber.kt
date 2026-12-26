@@ -12,8 +12,10 @@ import org.vorpal.kosmos.core.rational.Rational
  *
  * using Bernoulli polynomials:
  * ```
- * Sₚ(n) = (1 / (p + 1)) · [ Bₚ₊₁(n + 1) − Bₚ₊₁(0) ]
+ * Sₚ(n) = (1 / (p + 1)) · [ Bₚ₊₁(n + 1) − Bₚ₊₁(1) ]
  * ```
+ * Subtracting the value at 1 rather than 0 matters only for `p = 0`, where the latter would
+ * also count a `0⁰` term and give `n + 1`.
  *
  * where Bₙ(x) are the **Bernoulli polynomials** of the first kind.
  *
@@ -32,8 +34,8 @@ object Faulhaber {
         p < 0 || n < 0 -> Rational.ZERO
         else -> {
             val bNext = BernoulliPolynomial(p + 1, Rational.of(n + 1))
-            val bZero = BernoulliPolynomial.atZero(p + 1)
-            (bNext - bZero) / Rational.of(p + 1)
+            val bOne = BernoulliPolynomial.atOne(p + 1)
+            (bNext - bOne) / Rational.of(p + 1)
         }
     }
 }

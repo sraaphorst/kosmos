@@ -9,8 +9,9 @@ import java.math.BigInteger
  * **Euler zigzag (up–down) numbers** A(n) — OEIS A000111.
  *
  * Counts alternating permutations of {1,…,n}.
- * Computed here as the row sum of the Entringer triangle:
- *     A(n) = Σ_{k=0}^{n} Entringer(n, k)
+ * Computed here as the last entry of row n of the Entringer triangle:
+ *     A(n) = Entringer(n, n)
+ * Equivalently, row n sums to the *next* term: A(n+1) = Σ_{k=0}^{n} Entringer(n, k).
  *
  * First values:
  * 1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, …
@@ -22,5 +23,5 @@ import java.math.BigInteger
 object EulerZigzag :
     CachedRecurrence<BigInteger> by object : CachedRecurrenceImplementation<BigInteger>() {
         override fun recursiveCalculator(n: Int): BigInteger =
-            (0..n).fold(BigInteger.ZERO) { acc, k -> acc + Entringer(n, k) }
+            Entringer(n, n)
     }

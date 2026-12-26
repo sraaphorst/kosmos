@@ -21,15 +21,18 @@ import java.math.BigInteger
  * The Narayana numbers satisfy the recurrence:
  *
  * ```
- * N(n, k) = (n − k + 1)·N(n−1, k−1) + (k + 1)·N(n−1, k)
+ * (n + 1)·N(n, k) = (2n − 1)·[N(n−1, k) + N(n−1, k−1)]
+ *                   − (n − 2)·[N(n−2, k) − 2·N(n−2, k−1) + N(n−2, k−2)]   for n ≥ 2
  * ```
  *
  * with boundary conditions:
  *
  * ```
  * N(1, 1) = 1
- * N(n, k) = 0  for k < 1 or k > n
+ * N(n, k) = 0  for n < 1, k < 1, or k > n
  * ```
+ *
+ * The division by `n + 1` is always exact.
  *
  * ---
  *
@@ -50,7 +53,7 @@ import java.math.BigInteger
  * The *Catalan numbers* are obtained as row sums of the Narayana triangle:
  *
  * ```
- * Cₙ = Σₖ₌₁ⁿ N(n, k)
+ * Cₙ = Σₖ₌₁ⁿ N(n, k)   for n ≥ 1
  * ```
  *
  * ---
@@ -87,9 +90,18 @@ object Narayana : CachedBivariateArray<BigInteger>() {
     override fun recursiveCalculator(n: Int, k: Int): BigInteger = when {
         n <= 0 || k <= 0 || k > n -> BigInteger.ZERO
         n == 1 -> BigInteger.ONE
-        else -> (BigInteger.valueOf((n - k + 1L)) * invoke(n - 1, k - 1) +
-                BigInteger.valueOf((k + 1L)) * invoke(n - 1, k))
+        else -> {
+            val previous = invoke(n - 1, k) + invoke(n - 1, k - 1)
+            val secondDifference = invoke(n - 2, k) -
+                    BigInteger.TWO * invoke(n - 2, k - 1) +
+                    invoke(n - 2, k - 2)
+            (BigInteger.valueOf(2L * n - 1L) * previous -
+                    BigInteger.valueOf(n - 2L) * secondDifference) / BigInteger.valueOf(n + 1L)
+        }
     }
-    override fun closedFormCalculator(n: Int, k: Int): BigInteger =
-        Binomial(n, k) * Binomial(n, k - 1) / n.toBigInteger()
+
+    override fun closedFormCalculator(n: Int, k: Int): BigInteger = when {
+        n <= 0 || k <= 0 || k > n -> BigInteger.ZERO
+        else -> Binomial(n, k) * Binomial(n, k - 1) / n.toBigInteger()
+    }
 }

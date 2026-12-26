@@ -25,7 +25,7 @@ import org.vorpal.kosmos.frameworks.sequence.CachedRecurrenceImplementation
  *
  * Closed form (in terms of signed Stirling numbers of the first kind):
  * ```
- * Hₙ = (−1)ⁿ · s(n+1, 2) / n!
+ * Hₙ = (−1)ⁿ⁺¹ · s(n+1, 2) / n!
  * ```
  *
  * Approximation for large n:
@@ -56,7 +56,7 @@ private object HarmonicClosedForm : CachedClosedFormImplementation<Rational>() {
         0 -> Rational.ZERO
         else -> {
             val s1 = StirlingFirst(n + 1, 2)
-            Rational.of(bigIntSgn(n) * s1, Factorial(n))
+            Rational.of(bigIntSgn(n + 1) * s1, Factorial(n))
         }
     }
 }

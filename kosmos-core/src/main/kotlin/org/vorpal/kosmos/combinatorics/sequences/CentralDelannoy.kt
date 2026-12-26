@@ -25,11 +25,12 @@ import java.math.BigInteger
  * ### Recurrence
  * ```
  * D₀ = 1
- * Dₙ = 3·Dₙ₋₁ + 2·Σₖ₌₀^{n−2} Dₖ
+ * D₁ = 3
+ * n·Dₙ = 3(2n − 1)·Dₙ₋₁ − (n − 1)·Dₙ₋₂   for n ≥ 2
  * ```
  *
- * This formulation expresses each term as a weighted sum of all previous
- * central Delannoy numbers.
+ * This is the three-term recurrence of the Legendre polynomials evaluated at 3, since `Dₙ = Pₙ(3)`.
+ * The division by `n` is always exact.
  *
  * ---
  *
@@ -61,7 +62,7 @@ import java.math.BigInteger
  * ### Asymptotic growth
  * \[
  * Dₙ ∼ c · (3 + 2√2)ⁿ / √n,
- * \quad c = (\sqrt2 + 1)/(4√π)
+ * \quad c = 1/√(4π(3√2 − 4)) ≈ 0.5727
  * \]
  *
  * ---
@@ -86,14 +87,12 @@ object CentralDelannoy :
     CachedClosedForm<BigInteger> by CentralDelannoyClosedForm
 
 private object CentralDelannoyRecurrence : CachedRecurrenceImplementation<BigInteger>() {
-    private val THREE = BigInteger.valueOf(3L)
     override fun recursiveCalculator(n: Int): BigInteger = when {
         n < 0 -> BigInteger.ZERO
         n == 0 -> BigInteger.ONE
-        else -> THREE * this(n - 1) * BigInteger.TWO *
-                (0..(n - 2)).fold(BigInteger.ZERO) { acc, k ->
-                    acc + this(k)
-                }
+        n == 1 -> BigInteger.valueOf(3L)
+        else -> (BigInteger.valueOf(3L * (2L * n - 1L)) * this(n - 1) -
+                BigInteger.valueOf(n - 1L) * this(n - 2)) / n.toBigInteger()
     }
 }
 

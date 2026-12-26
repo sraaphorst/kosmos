@@ -5,7 +5,7 @@ import org.vorpal.kosmos.frameworks.sequence.CachedClosedFormImplementation
 import org.vorpal.kosmos.core.rational.Rational
 
 /**
- * **Genocchi numbers** Gₙ — OEIS A001469.
+ * **Genocchi numbers** Gₙ — OEIS A036968.
  *
  * Defined by the exponential generating function:
  * ```
@@ -20,7 +20,7 @@ import org.vorpal.kosmos.core.rational.Rational
  *
  * The first few values are:
  * ```
- *    0, 1, −1, 0, 3, 0, −17, 0, 155, 0, −2073, ...
+ *    0, 1, −1, 0, 1, 0, −3, 0, 17, 0, −155, 0, 2073, ...
  * ```
  *
  * Notes:

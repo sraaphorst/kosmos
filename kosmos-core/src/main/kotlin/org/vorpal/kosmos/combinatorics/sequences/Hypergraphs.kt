@@ -5,7 +5,7 @@ import org.vorpal.kosmos.frameworks.sequence.CachedClosedFormImplementation
 import java.math.BigInteger
 
 /**
- * **Labeled hypergraphs** Hₙ — OEIS A152457.
+ * **Labeled hypergraphs** Hₙ — OEIS A016031 (shifted: Hₙ = A016031(n + 1)).
  *
  * Number of distinct undirected hypergraphs on n labeled vertices.
  *
@@ -22,7 +22,7 @@ import java.math.BigInteger
  * Examples:
  * ```
  * n : 0, 1, 2, 3, 4, 5
- * H : 1, 1, 2, 8, 128, 32768
+ * H : 1, 1, 2, 16, 2048, 67108864
  * ```
  */
 object Hypergraphs :
