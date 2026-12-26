@@ -8,7 +8,8 @@ import java.math.BigInteger
  * p₀ = 2, p₁ = 3, p₂ = 5, ...
  *
  * NOTE: This sequence is **0-based** to match Recurrence<T>.
- * Use RecurrenceLattice to expose a **1-based** lattice view when needed.
+ * For a **1-based** view, with the prime-counting function, use
+ * [org.vorpal.kosmos.numbertheory.dispersion.IncreasingSequences.Primes].
  */
 object PrimeSequence : CachedRecurrenceImplementation<BigInteger>(), CachedRecurrence<BigInteger> {
 

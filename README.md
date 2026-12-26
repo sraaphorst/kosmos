@@ -18,7 +18,7 @@ Kosmos is in early development. The APIs change freely, and there is no publishe
 | Algebraic structures | `algebra.structures` | Magmas through fields, rings with involution, modules, vector spaces, algebras, star algebras, heaps, lattices, meadows, wheels ([list](kosmos-core/src/main/kotlin/org/vorpal/kosmos/algebra/structures/README.md)) |
 | Polynomials | `algebra.poly` | Polynomials over any (semi)ring, polynomial towers such as ℚ[x][y] |
 | Hypercomplex numbers | `hypercomplex` | Complex numbers, quaternions, octonions, sextonions, their split forms and complexifications, dual numbers, all generic over the base ring via Cayley–Dickson doubling ([guide](kosmos-core/src/main/kotlin/org/vorpal/kosmos/hypercomplex/README.md)) |
-| Number systems | `core.rational`, `numberfields`, `numbertheory` | Exact rationals, Gaussian and Eisenstein integers and rationals, primes |
+| Number systems | `core.rational`, `numberfields`, `numbertheory` | Exact rationals, Gaussian and Eisenstein integers and rationals, primes, dispersions of integer sequences ([details](kosmos-core/src/main/kotlin/org/vorpal/kosmos/numbertheory/dispersion/README.md)) |
 | Linear algebra | `linear` | Fixed-size and dense vectors and matrices with their module and algebra structures, row reduction, permutation matrices ([guide](docs/kosmos-linear.md)) |
 | Combinatorics | `combinatorics` | Permutations, integer sequences, partitions, block designs and Steiner systems, the Fano plane ([guide](kosmos-core/src/main/kotlin/org/vorpal/kosmos/combinatorics/README.md)) |
 | Also | `graphs`, `analysis`, `categories`, `functional` | Graphs, scalar and vector fields, bijections and isomorphisms, functional data structures and optics |
