@@ -5,7 +5,7 @@ import org.vorpal.kosmos.algebra.structures.CommutativeRing
 import org.vorpal.kosmos.algebra.structures.NonAssociativeAlgebra
 import org.vorpal.kosmos.algebra.structures.NonAssociativeMonoid
 import org.vorpal.kosmos.core.ops.LeftAction
-import org.vorpal.kosmos.core.ops.pairLeftAction
+import org.vorpal.kosmos.core.ops.products.LeftActions
 
 object NonAssociativeAlgebras {
     fun <R : Any, A : Any, B : Any> product(
@@ -18,7 +18,7 @@ object NonAssociativeAlgebras {
         override val scalars: CommutativeRing<R> = left.scalars
         override val add: AbelianGroup<Pair<A, B>> = AbelianGroups.product(left.add, right.add)
         override val mul: NonAssociativeMonoid<Pair<A, B>> = NonAssociativeMonoids.product(left.mul, right.mul)
-        override val leftAction: LeftAction<R, Pair<A, B>> = pairLeftAction(left.leftAction, right.leftAction)
+        override val leftAction: LeftAction<R, Pair<A, B>> = LeftActions.product(left.leftAction, right.leftAction)
     }
 
     fun <R : Any, A : Any> double(

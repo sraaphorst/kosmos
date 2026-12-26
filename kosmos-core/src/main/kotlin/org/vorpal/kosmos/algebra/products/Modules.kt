@@ -9,8 +9,8 @@ import org.vorpal.kosmos.algebra.structures.RightRModule
 import org.vorpal.kosmos.algebra.structures.Ring
 import org.vorpal.kosmos.core.ops.LeftAction
 import org.vorpal.kosmos.core.ops.RightAction
-import org.vorpal.kosmos.core.ops.pairLeftAction
-import org.vorpal.kosmos.core.ops.pairRightAction
+import org.vorpal.kosmos.core.ops.products.LeftActions
+import org.vorpal.kosmos.core.ops.products.RightActions
 
 object LeftRModules {
     fun <R : Any, M : Any, N : Any> product(
@@ -22,7 +22,7 @@ object LeftRModules {
         }
         override val leftScalars: Ring<R> = left.leftScalars
         override val add: AbelianGroup<Pair<M, N>> = AbelianGroups.product(left.add, right.add)
-        override val leftAction: LeftAction<R, Pair<M, N>> = pairLeftAction(left.leftAction, right.leftAction)
+        override val leftAction: LeftAction<R, Pair<M, N>> = LeftActions.product(left.leftAction, right.leftAction)
     }
 
     fun <R : Any, M : Any> double(
@@ -40,7 +40,7 @@ object RightRModules {
         }
         override val rightScalars: Ring<S> = left.rightScalars
         override val add: AbelianGroup<Pair<M, N>> = AbelianGroups.product(left.add, right.add)
-        override val rightAction: RightAction<Pair<M, N>, S> = pairRightAction(left.rightAction, right.rightAction)
+        override val rightAction: RightAction<Pair<M, N>, S> = RightActions.product(left.rightAction, right.rightAction)
     }
 
     fun <M : Any, S : Any> double(
@@ -60,8 +60,8 @@ object RSBiModules {
         override val leftScalars: Ring<R> = left.leftScalars
         override val rightScalars: Ring<S> = left.rightScalars
         override val add: AbelianGroup<Pair<M, N>> = AbelianGroups.product(left.add, right.add)
-        override val leftAction: LeftAction<R, Pair<M, N>> = pairLeftAction(left.leftAction, right.leftAction)
-        override val rightAction: RightAction<Pair<M, N>, S> = pairRightAction(left.rightAction, right.rightAction)
+        override val leftAction: LeftAction<R, Pair<M, N>> = LeftActions.product(left.leftAction, right.leftAction)
+        override val rightAction: RightAction<Pair<M, N>, S> = RightActions.product(left.rightAction, right.rightAction)
     }
 
     fun <R : Any, M : Any, S : Any> double(
@@ -79,7 +79,7 @@ object RModules {
         }
         override val scalars: CommutativeRing<R> = left.scalars
         override val add: AbelianGroup<Pair<M, N>> = AbelianGroups.product(left.add, right.add)
-        override val leftAction: LeftAction<R, Pair<M, N>> = pairLeftAction(left.leftAction, right.leftAction)
+        override val leftAction: LeftAction<R, Pair<M, N>> = LeftActions.product(left.leftAction, right.leftAction)
     }
 
     fun <R : Any, M : Any> double(

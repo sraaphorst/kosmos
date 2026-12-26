@@ -19,7 +19,7 @@ data class LatticeIndexFunction<L : IndexableLattice<BigInteger>>(
     /** Int-level view (for IndexFunction laws and Kotest contexts). */
     override fun run(n: Int): Int = eval.invoke(n).toInt()
 
-    /** Composition in value space: (f ∘ g)(n) = g(f(n)) */
+    /** Composition in value space, applying this function first: (f andThen g)(n) = g(f(n)) */
     override infix fun andThen(other: LatticeIndexFunction<L>): LatticeIndexFunction<L> =
         LatticeIndexFunction(lattice) { n ->
             val y: BigInteger = this.eval(n)

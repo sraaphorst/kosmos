@@ -5,14 +5,14 @@ import org.vorpal.kosmos.algebra.morphisms.HeapMonomorphism
 import org.vorpal.kosmos.algebra.structures.Heap
 import org.vorpal.kosmos.core.ops.TernOp
 import org.vorpal.kosmos.core.ops.UnaryOp
-import org.vorpal.kosmos.core.ops.pairTernOp
+import org.vorpal.kosmos.core.ops.products.TernOps
 
 object Heaps {
     fun <L : Any, R : Any> product(
         left: Heap<L>,
         right: Heap<R>
     ): Heap<Pair<L, R>> = object : Heap<Pair<L, R>> {
-        override val op: TernOp<Pair<L, R>> = pairTernOp(left.op, right.op)
+        override val op: TernOp<Pair<L, R>> = TernOps.product(left.op, right.op)
     }
 
     fun <L : Any, R : Any> leftProjection(

@@ -8,14 +8,14 @@ import org.vorpal.kosmos.algebra.structures.AbelianHeap
 import org.vorpal.kosmos.algebra.structures.Heap
 import org.vorpal.kosmos.core.ops.TernOp
 import org.vorpal.kosmos.core.ops.UnaryOp
-import org.vorpal.kosmos.core.ops.pairTernOp
+import org.vorpal.kosmos.core.ops.products.TernOps
 
 object AbelianHeaps {
     fun <L : Any, R : Any> product(
         left: AbelianHeap<L>,
         right: AbelianHeap<R>
     ): AbelianHeap<Pair<L, R>> = object : AbelianHeap<Pair<L, R>> {
-        override val op: TernOp<Pair<L, R>> = pairTernOp(left.op, right.op)
+        override val op: TernOp<Pair<L, R>> = TernOps.product(left.op, right.op)
     }
 
     fun <L : Any, R : Any> leftProjection(

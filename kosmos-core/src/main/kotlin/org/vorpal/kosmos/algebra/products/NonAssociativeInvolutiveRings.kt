@@ -4,7 +4,7 @@ import org.vorpal.kosmos.algebra.structures.AbelianGroup
 import org.vorpal.kosmos.algebra.structures.NonAssociativeInvolutiveRing
 import org.vorpal.kosmos.algebra.structures.NonAssociativeMonoid
 import org.vorpal.kosmos.core.ops.Endo
-import org.vorpal.kosmos.core.ops.pairEndo
+import org.vorpal.kosmos.core.ops.products.Endos
 
 object NonAssociativeInvolutiveRings {
     fun <L : Any, R : Any> product(
@@ -15,7 +15,7 @@ object NonAssociativeInvolutiveRings {
         override val one: Pair<L, R> = Pair(left.one, right.one)
         override val add: AbelianGroup<Pair<L, R>> = AbelianGroups.product(left.add, right.add)
         override val mul: NonAssociativeMonoid<Pair<L, R>> = NonAssociativeMonoids.product(left.mul, right.mul)
-        override val conj: Endo<Pair<L, R>> = pairEndo(left.conj, right.conj)
+        override val conj: Endo<Pair<L, R>> = Endos.product(left.conj, right.conj)
     }
 
     fun <A : Any> double(
