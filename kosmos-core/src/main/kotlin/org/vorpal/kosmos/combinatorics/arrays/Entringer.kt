@@ -6,7 +6,7 @@ import java.math.BigInteger
 /**
  * **Entringer numbers** E(n, k) — the Entringer (Seidel) triangle.
  *
- * E(n, k) counts alternating (up–down) permutations of {1,…,n+1} that start with an ascent
+ * E(n, k) counts alternating (up–down) permutations of {1,…,n+1} that start with a descent
  * and whose first element is exactly k+1.
  *
  * Standard recurrence (Seidel’s rule):
@@ -17,19 +17,20 @@ import java.math.BigInteger
  * E(n, k) = 0                         for k < 0 or k > n
  * ```
  *
- * Row sums give the **Euler zigzag / up–down numbers** A(n):
- *     A(n) = Σ_{k=0}^{n} E(n, k)
+ * The last entry of each row is an **Euler zigzag / up–down number**, and each row sums to the next one:
+ *     A(n) = E(n, n)
+ *     A(n+1) = Σ_{k=0}^{n} E(n, k)
  *
  * First rows:
  * n=0: 1
  * n=1: 0 1
- * n=2: 1 1 0
- * n=3: 0 2 2 0
- * n=4: 5 5 3 1 0
+ * n=2: 0 1 1
+ * n=3: 0 1 2 2
+ * n=4: 0 2 4 5 5
  *
  * OEIS:
  * - Entringer triangle: A008281
- * - Row sums (Euler zigzag): A000111
+ * - Last entries (Euler zigzag): A000111
  */
 object Entringer : CachedBivariateArray<BigInteger>() {
     override fun recursiveCalculator(n: Int, k: Int): BigInteger = when {

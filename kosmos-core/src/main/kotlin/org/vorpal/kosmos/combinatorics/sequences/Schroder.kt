@@ -13,7 +13,7 @@ import org.vorpal.kosmos.frameworks.sequence.CachedRecurrenceImplementation
  *
  * Relationship:
  * ```
- * Sₙ = Σₖ₌₀ⁿ SchroderTriangle(n, k)
+ * Sₙ = SchroderTriangle(n, n)
  * ```
  *
  * Recurrence (equivalently):
@@ -33,7 +33,6 @@ object Schroder :
 private object SchroderRecurrence : CachedRecurrenceImplementation<BigInteger>() {
     override fun recursiveCalculator(n: Int): BigInteger = when {
         n < 0 -> BigInteger.ZERO
-        n == 0 -> BigInteger.ONE
-        else   -> SchroderTriangle.row(n).sumOf { it }
+        else  -> SchroderTriangle(n, n)
     }
 }

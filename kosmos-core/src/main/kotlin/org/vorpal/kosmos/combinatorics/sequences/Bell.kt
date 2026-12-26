@@ -15,7 +15,7 @@ import org.vorpal.kosmos.frameworks.sequence.CachedRecurrenceImplementation
  * Definitions:
  * ```
  * B₀ = 1
- * Bₙ = Σₖ₌₀ⁿ Aitken(n, k)
+ * Bₙ = Aitken(n, 0)
  * ```
  * or equivalently (closed form):
  * ```
@@ -37,8 +37,7 @@ object Bell :
 private object BellRecurrence : CachedRecurrenceImplementation<BigInteger>() {
     override fun recursiveCalculator(n: Int): BigInteger = when {
         n < 0  -> error("Cannot calculate Bell($n).")
-        n == 0 -> BigInteger.ONE
-        else -> (0..n).fold(BigInteger.ZERO) { acc, k -> acc + Aitken(n, k) }
+        else   -> Aitken(n, 0)
     }
 }
 
