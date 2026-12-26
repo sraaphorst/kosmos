@@ -30,19 +30,15 @@ object PermutationMatrixAlgebras {
      *
      * Unlike [PermMatAlgebras.symmetricGroup], it uses full [DenseMat] instead of the faster [PermMat].
      *
-     * Note: the group operation here is composition (∘), implemented as reversed
-     * matrix multiplication:
+     * The group operation is composition (∘), which is ordinary matrix multiplication:
      * ```
-     * X ∘ Y := Y * X
+     * X ∘ Y = X * Y
      * ```
-     * This is chosen so that the natural map `p ↦ M_p` is a `GroupHomomorphism`
-     * that aligns with `Permutation.andThen`:
+     * The natural map `p ↦ M_p` is therefore a `GroupHomomorphism` from the permutations under
+     * `Permutation.compose`:
      * ```
-     * (p andThen q)(x) = q(p(x)).
+     * (p compose q)(x) = p(q(x)).
      * ```
-     *
-     * If you want the usual linear-algebra group operation, use standard matrix
-     * multiplication (*) on permutation matrices instead.
      */
     fun <A : Any> symmetricGroup(
         semiring: Semiring<A>,
@@ -67,12 +63,10 @@ object PermutationMatrixAlgebras {
         return Group.of(
             identity = DenseMatKernel.identity(semiring, n),
 
-            // Composition (∘) aligned with Permutation.andThen:
-            // X ∘ Y := Y * X  (reverse standard matMul)
-            op = BinOp(Symbols.OPEN_CIRCLE) { x, y ->
+            op = BinOp(Symbols.COMPOSE) { x, y ->
                 requirePermMat(x)
                 requirePermMat(y)
-                DenseMatKernel.matMul(semiring, y, x)
+                DenseMatKernel.matMul(semiring, x, y)
             },
 
             // Inverse of permutation matrix is transpose.
@@ -88,19 +82,15 @@ object PermutationMatrixAlgebras {
      *
      * Unlike [PermMatAlgebras.alternatingSubgroup], it uses full [DenseMat] instead of the faster [PermMat].
      *
-     * Note: the group operation here is composition (∘), implemented as reversed
-     * matrix multiplication:
+     * The group operation is composition (∘), which is ordinary matrix multiplication:
      * ```
-     * X ∘ Y := Y * X
+     * X ∘ Y = X * Y
      * ```
-     * This is chosen so that the natural map `p ↦ M_p` is a `GroupHomomorphism`
-     * that aligns with `Permutation.andThen`:
+     * The natural map `p ↦ M_p` is therefore a `GroupHomomorphism` from the permutations under
+     * `Permutation.compose`:
      * ```
-     * (p andThen q)(x) = q(p(x)).
+     * (p compose q)(x) = p(q(x)).
      * ```
-     *
-     * If you want the usual linear-algebra group operation, use standard matrix
-     * multiplication (*) on permutation matrices instead.
      */
     fun <A : Any> alternatingSubgroup(
         semiring: Semiring<A>,

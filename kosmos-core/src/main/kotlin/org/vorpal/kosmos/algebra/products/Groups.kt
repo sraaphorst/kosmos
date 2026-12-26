@@ -4,8 +4,8 @@ import org.vorpal.kosmos.algebra.morphisms.GroupHomomorphism
 import org.vorpal.kosmos.algebra.morphisms.GroupMonomorphism
 import org.vorpal.kosmos.algebra.structures.Group
 import org.vorpal.kosmos.core.ops.UnaryOp
-import org.vorpal.kosmos.core.ops.pairEndo
-import org.vorpal.kosmos.core.ops.pairBinOp
+import org.vorpal.kosmos.core.ops.products.BinOps
+import org.vorpal.kosmos.core.ops.products.Endos
 
 object Groups {
     fun <L : Any, R : Any> product(
@@ -13,8 +13,8 @@ object Groups {
         right: Group<R>
     ): Group<Pair<L, R>> = object : Group<Pair<L, R>> {
         override val identity = Pair(left.identity, right.identity)
-        override val op = pairBinOp(left.op, right.op)
-        override val inverse = pairEndo(left.inverse, right.inverse)
+        override val op = BinOps.product(left.op, right.op)
+        override val inverse = Endos.product(left.inverse, right.inverse)
     }
 
     fun <L : Any, R : Any> leftProjection(

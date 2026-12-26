@@ -11,12 +11,13 @@ import org.vorpal.kosmos.linear.values.PermMat
 /**
  * The symmetric and alternating groups as compact [PermMat]s.
  *
- * The group operation is [PermMat.andThen], so that the product of `p` and `q` applies `p` first.
+ * The group operation is [PermMat.compose], `(p ∘ q)(c) = p(q(c))`, so that the product of `p` and `q`
+ * applies `q` first. As matrices this is the ordinary product `p · q`.
  * For the same groups as full matrices over a semiring, see [PermutationMatrixAlgebras].
  */
 object PermMatAlgebras {
     /**
-     * The symmetric group `S_n` as `n×n` [PermMat]s, under [PermMat.andThen].
+     * The symmetric group `S_n` as `n×n` [PermMat]s, under [PermMat.compose].
      *
      * @throws IllegalArgumentException if [n] is negative
      */
@@ -25,7 +26,7 @@ object PermMatAlgebras {
 
         return Group.of(
             identity = PermMat.identity(n),
-            op = BinOp(Symbols.OPEN_CIRCLE, PermMat::andThen),
+            op = BinOp(Symbols.COMPOSE, PermMat::compose),
             inverse = Endo(Symbols.INVERSE, PermMat::inverse)
         )
     }

@@ -12,10 +12,13 @@ interface UnaryOp<A, B> : Op {
     /**
      * Compose on the right: (A -> B) andThen (B -> C) = (A -> C).
      *
+     * The symbol follows the usual convention `(g∘f)(a) = g(f(a))`, so `f andThen g` is labelled `g∘f`
+     * and `f compose g` is labelled `f∘g`.
+     *
      * Member function so callers don't need to import an extension.
      */
     infix fun <C> andThen(other: UnaryOp<B, C>): UnaryOp<A, C> =
-        UnaryOp("${this.symbol}∘${other.symbol}") { other(this(it)) }
+        UnaryOp("${other.symbol}${Symbols.COMPOSE}${this.symbol}") { other(this(it)) }
 
     /**
      * Compose on the left: (A -> B) compose (C -> A) = (C -> B).
@@ -35,30 +38,30 @@ fun <A, B> UnaryOp(
 fun <A, B> UnaryOp(transform: (A) -> B): UnaryOp<A, B> =
     UnaryOp(Symbols.NOTHING, transform)
 
-/** A Mapper is just a UnaryOp. */
-typealias Mapper<A, B> = UnaryOp<A, B>
+/**
+ * A closed unary operation A -> A: the unary counterpart of [BinOp].
+ *
+ * This is an arbitrary function from a type to itself. It is *not* required to preserve any algebraic
+ * structure on [A], so it is not necessarily an endomorphism in the algebraic sense: for example,
+ * conjugation on the quaternions is an [Endo] that reverses products.
+ */
+interface Endo<A> : UnaryOp<A, A> {
+    /** Compose on the right, staying within [Endo]: `(f andThen g)(a) = g(f(a))`. */
+    infix fun andThen(other: Endo<A>): Endo<A> =
+        Endo("${other.symbol}${Symbols.COMPOSE}${this.symbol}") { other(this(it)) }
 
-fun <A, B> Mapper(symbol: String, transform: (A) -> B): Mapper<A, B> =
-    UnaryOp(symbol, transform)
+    /** Compose on the left, staying within [Endo]: `(f compose g)(a) = f(g(a))`. */
+    infix fun compose(other: Endo<A>): Endo<A> =
+        other andThen this
+}
 
-fun <A, B> Mapper(transform: (A) -> B): Mapper<A, B> =
-    UnaryOp(transform)
-
-/** An Endo is a UnaryOp from a type to itself. */
-typealias Endo<A> = UnaryOp<A, A>
-
-fun <A> Endo(symbol: String, transform: (A) -> A): Endo<A> =
-    UnaryOp(symbol, transform)
+fun <A> Endo(
+    symbol: String,
+    transform: (A) -> A
+): Endo<A> = object : Endo<A> {
+    override val symbol: String = symbol
+    override fun invoke(a: A): A = transform(a)
+}
 
 fun <A> Endo(transform: (A) -> A): Endo<A> =
-    UnaryOp(transform)
-
-fun <L, R> pairEndo(
-    leftEndo: Endo<L>,
-    rightEndo: Endo<R>
-): Endo<Pair<L, R>> = Endo("${leftEndo.symbol}${Symbols.TIMES}${rightEndo.symbol}") { (x, y) ->
-    Pair(
-        leftEndo(x),
-        rightEndo(y)
-    )
-}
+    Endo(Symbols.NOTHING, transform)

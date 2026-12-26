@@ -24,7 +24,7 @@ object PermutationMatrixIsomorphisms {
 
         val domain = FiniteSet.ordered(0 until n)
 
-        // This must be the group whose op matches Permutation.andThen.
+        // Both groups must compose in the same order: (x ∘ y)(c) = x(y(c)).
         val snPerm: Group<Permutation<Int>> =
             PermutationAlgebras.symmetricGroup(domain)
 
@@ -49,7 +49,7 @@ object PermutationMatrixIsomorphisms {
     }
 
     /**
-     * S_n as PermMat  ≅  S_n as DenseMat<A> (with the ∘ operation defined in PermutationMatrixAlgebras.symmetric)
+     * S_n as PermMat  ≅  S_n as DenseMat<A> (with the ∘ operation defined in PermutationMatrixAlgebras.symmetricGroup)
      */
     fun <A : Any> snPermMatToDenseMat(
         semiring: Semiring<A>,

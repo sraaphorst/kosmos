@@ -10,9 +10,13 @@ import org.vorpal.kosmos.core.ops.BinOp
 import org.vorpal.kosmos.core.ops.Endo
 
 object PermutationAlgebras {
+    /**
+     * The symmetric group on [domain], under function composition: `(x ∘ y)(a) = x(y(a))`, so that the
+     * product of `x` and `y` applies `y` first. This is [Permutation.compose].
+     */
     fun <A : Any> symmetricGroup(domain: FiniteSet<A>): Group<Permutation<A>> = Group.of(
         identity = Permutation.identity(domain),
-        op = BinOp(Symbols.OPEN_CIRCLE) { x, y -> x andThen y},
+        op = BinOp(Symbols.COMPOSE) { x, y -> x compose y },
         inverse = Endo(Symbols.INVERSE, Permutation<A>::inverse)
     )
 

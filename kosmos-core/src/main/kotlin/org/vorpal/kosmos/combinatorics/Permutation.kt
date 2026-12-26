@@ -5,7 +5,7 @@ import org.vorpal.kosmos.categories.Morphism
 import org.vorpal.kosmos.core.finiteset.FiniteSet
 import org.vorpal.kosmos.core.gcd
 import org.vorpal.kosmos.core.lcm
-import org.vorpal.kosmos.core.ops.UnaryOp
+import org.vorpal.kosmos.core.ops.Endo
 import org.vorpal.kosmos.random.shuffledFunctional
 import kotlin.random.Random
 
@@ -146,10 +146,10 @@ data class Permutation<A : Any>(
         FiniteSet.ordered(set.map(this::apply))
 
     /**
-     * Convert to a UnaryOp<A>.
+     * Convert to an [Endo] on [A]. Like [apply], it is only defined on the domain of this permutation.
      */
-    fun asUnaryOp(): UnaryOp<A, A> =
-        UnaryOp { a -> apply(a) }
+    fun asEndo(): Endo<A> =
+        Endo { a -> apply(a) }
 
     companion object {
         /** Construct from a total bijective map. */

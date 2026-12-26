@@ -5,7 +5,7 @@ import org.vorpal.kosmos.algebra.structures.Field
 import org.vorpal.kosmos.algebra.structures.FiniteVectorSpace
 import org.vorpal.kosmos.algebra.structures.VectorSpace
 import org.vorpal.kosmos.core.ops.LeftAction
-import org.vorpal.kosmos.core.ops.pairLeftAction
+import org.vorpal.kosmos.core.ops.products.LeftActions
 
 object VectorSpaces {
     fun <F : Any, V : Any, W : Any> product(
@@ -17,7 +17,7 @@ object VectorSpaces {
         }
         override val scalars: Field<F> = left.scalars
         override val add: AbelianGroup<Pair<V, W>> = AbelianGroups.product(left.add, right.add)
-        override val leftAction: LeftAction<F, Pair<V, W>> = pairLeftAction(left.leftAction, right.leftAction)
+        override val leftAction: LeftAction<F, Pair<V, W>> = LeftActions.product(left.leftAction, right.leftAction)
     }
 
     fun <F : Any, V : Any> double(
@@ -35,7 +35,7 @@ object FiniteVectorSpaces {
         }
         override val scalars: Field<F> = left.scalars
         override val add: AbelianGroup<Pair<V, W>> = AbelianGroups.product(left.add, right.add)
-        override val leftAction: LeftAction<F, Pair<V, W>> = pairLeftAction(left.leftAction, right.leftAction)
+        override val leftAction: LeftAction<F, Pair<V, W>> = LeftActions.product(left.leftAction, right.leftAction)
         override val dimension: Int = left.dimension + right.dimension
     }
 
